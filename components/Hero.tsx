@@ -86,41 +86,32 @@ const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* --- Theme Toggle (Bottom) --- */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-40 pointer-events-auto">
-        <div className="flex items-center p-[2px] bg-zinc-900/40 border border-white/[0.06] rounded-full backdrop-blur-md">
-          <button 
-            onClick={() => setTheme('dark')}
-            className={`relative px-5 py-2 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold transition-all duration-500 ${
-              theme === 'dark' ? 'text-black' : 'text-zinc-500 hover:text-zinc-300'
-            }`}
-          >
-            {theme === 'dark' && (
-              <motion.div 
-                layoutId="theme-toggle"
-                className="absolute inset-0 bg-zinc-200 rounded-full shadow-[0_0_15px_rgba(255,255,255,0.15)]"
-                transition={{ type: "spring", bounce: 0, duration: 0.5 }}
-              />
-            )}
-            <span className="relative z-10">Dark</span>
-          </button>
-          
-          <button 
-            onClick={() => setTheme('light')}
-            className={`relative px-5 py-2 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold transition-all duration-500 ${
-              theme === 'light' ? 'text-black' : 'text-zinc-500 hover:text-zinc-300'
-            }`}
-          >
-            {theme === 'light' && (
-              <motion.div 
-                layoutId="theme-toggle"
-                className="absolute inset-0 bg-zinc-200 rounded-full shadow-[0_0_15px_rgba(255,255,255,0.15)]"
-                transition={{ type: "spring", bounce: 0, duration: 0.5 }}
-              />
-            )}
-            <span className="relative z-10">Light</span>
-          </button>
-        </div>
+      {/* --- Footer Area: Test Frame --- */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-5 pointer-events-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 1, ease: "easeOut" }} 
+        >
+           <div className="relative group cursor-pointer overflow-hidden rounded-xl">
+             {/* Subtle Shine Effect */}
+             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+             
+             {/* Content Container */}
+             <div className="px-8 py-3 bg-zinc-900/20 border border-white/[0.08] backdrop-blur-md rounded-xl flex items-center gap-3 transition-all duration-500 group-hover:bg-zinc-900/40 group-hover:border-white/[0.15] shadow-[0_0_0_1px_rgba(0,0,0,0.2)]">
+               {/* Status Dot */}
+               <span className="relative flex h-2 w-2">
+                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+               </span>
+               
+               {/* Text */}
+               <span className="text-[13px] text-zinc-400 font-light tracking-wide group-hover:text-zinc-200 transition-colors">
+                 Teste suas refeições
+               </span>
+             </div>
+           </div>
+        </motion.div>
       </div>
 
       {/* --- Cinematic Vignette --- */}
